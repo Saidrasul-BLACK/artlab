@@ -11,8 +11,8 @@ import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 
 import '../../data/models.dart';
 import '../../data/providers.dart';
-import '../theme/theme.dart';
 import '../widgets/common.dart';
+import '../widgets/notification_service.dart';
 
 /// Editor screen for drawing:
 /// - Works both in "create new" and "edit existing" modes (via [image]).
@@ -110,13 +110,9 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         return;
       }
 
-      // Keep stable id when editing; generate a new one when creating.
       final isEdit = widget.image != null;
       final id = isEdit ? widget.image!.id : const Uuid().v4();
 
-      // Metadata policy:
-      // - On edit: preserve createdAt/title (current implementation).
-      // - If "updatedAt" is needed, it should be added to the model.
       final meta = ImageMetadata(
         id: id,
         title: isEdit ? widget.image!.title : 'Рисунок ${DateTime.now().toLocal()}',
@@ -125,20 +121,27 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         imageUrl: '',
       );
 
-      // Upload is delegated to provider to keep UI thin and testable.
       await ref.read(uploadImageProvider((pngBytes, meta)).future);
 
-      // Local save is best-effort: user flow should succeed even if it fails.
-      final localPath = await ref.read(drawingServiceProvider).saveImageLocally(pngBytes, id);
+      final localPath =
+      await ref.read(drawingServiceProvider).saveImageLocally(pngBytes, id);
 
-      // mounted-check protects against using context after async work.
-      if (mounted) {
-        String message = localPath != null
-            ? 'Сохранено в облако и на устройство'
-            : 'Сохранено в облако (локальное сохранение не удалось)';
-        showSuccess(context, message);
-        Navigator.pop(context);
-      }
+      // Локальное уведомление (после успешного сохранения) [web:135][web:139]
+      await NotificationService.instance.showSaved(
+        title: 'Сохранено',
+        body: localPath != null
+            ? 'В облако и на устройство'
+            : 'В облако (локально не удалось)',
+        payload: localPath ?? id,
+      );
+
+      if (!mounted) return;
+
+      final message = localPath != null
+          ? 'Сохранено в облако и на устройство'
+          : 'Сохранено в облако (локальное сохранение не удалось)';
+      showSuccess(context, message);
+      Navigator.pop(context);
     } catch (e) {
       if (mounted) showError(context, 'Ошибка сохранения: $e');
     } finally {

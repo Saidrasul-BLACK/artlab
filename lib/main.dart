@@ -7,6 +7,7 @@ import 'src/data/providers.dart';
 import 'src/presentation/screens/gallery_screen.dart';
 import 'src/presentation/screens/login_screen.dart';
 import 'src/presentation/theme/theme.dart';
+import 'src/presentation/widgets/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,7 +17,7 @@ void main() async {
       options: DefaultFirebaseOptions.currentPlatform,
     );
   }
-
+  await NotificationService.instance.init();
   runApp(const ProviderScope(child: ArtLabApp()));
 }
 
