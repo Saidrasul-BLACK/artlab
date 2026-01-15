@@ -71,7 +71,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   /// Captures the canvas widget subtree into PNG bytes.
   ///
   /// Note:
-  /// - The output resolution scales with [pixelRatio]. Higher = sharper but more memory/time. [web:1]
+  /// - The output resolution scales with [pixelRatio]. Higher = sharper but more memory/time.
   /// - This captures exactly what's inside [RepaintBoundary] (background + strokes + any overlays inside it).
   Future<Uint8List?> _capturePng({double pixelRatio = 3.0}) async {
     final ctx = _repaintKey.currentContext;
@@ -80,7 +80,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     final boundary = ctx.findRenderObject() as RenderRepaintBoundary?;
     if (boundary == null) return null;
 
-    // pixelRatio scales the output image size (higher = sharper, more memory). [web:1]
+    // pixelRatio scales the output image size (higher = sharper, more memory).
     final ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
     final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     if (byteData == null) return null;
@@ -126,7 +126,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
       final localPath =
       await ref.read(drawingServiceProvider).saveImageLocally(pngBytes, id);
 
-      // Локальное уведомление (после успешного сохранения) [web:135][web:139]
+      // Локальное уведомление (после успешного сохранения)
       await NotificationService.instance.showSaved(
         title: 'Сохранено',
         body: localPath != null
@@ -149,7 +149,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     }
   }
 
-  /// Shares the current canvas as a PNG file using share_plus. [web:13]
+  /// Shares the current canvas as a PNG file using share_plus.
   Future<void> _share() async {
     try {
       final pngBytes = await _capturePng();
@@ -165,13 +165,13 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   }
 
   /// Saves the captured PNG to the device gallery.
-  /// The plugin returns a Map that includes success flag and optional file path. [web:9]
+  /// The plugin returns a Map that includes success flag and optional file path.
   Future<void> _downloadToGallery() async {
     if (_saving) return;
     setState(() => _saving = true);
 
     try {
-      // Keep pixelRatio explicit for gallery export quality. [web:1]
+      // Keep pixelRatio explicit for gallery export quality.
       final pngBytes = await _capturePng(pixelRatio: 3.0);
       if (pngBytes == null || pngBytes.isEmpty) {
         if (mounted) showError(context, 'Не удалось сохранить: пустое изображение');
@@ -183,7 +183,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         name: 'drawing_${DateTime.now().millisecondsSinceEpoch}',
         quality: 100,
         // isReturnImagePathOfIOS: true, // enable if you need the saved path on iOS
-      ); // result: {"isSuccess": true, "filePath": "..."} [web:9]
+      ); // result: {"isSuccess": true, "filePath": "..."}
 
       final ok = result['isSuccess'] == true;
       final filePath = result['filePath'];

@@ -74,7 +74,7 @@ class CanvasPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CanvasPainter oldDelegate) {
     // Returning true forces repaint; correct but can be expensive.
-    // Ideally compare oldDelegate.state vs state and repaint only when inputs changed. [web:155]
+    // Ideally compare oldDelegate.state vs state and repaint only when inputs changed.
     return true;
   }
 }

@@ -166,8 +166,8 @@ class DrawingNotifier extends Notifier<DrawingState> {
   }
 
   Future<void> setBackgroundBytes(Uint8List bytes) async {
-    // For animated images, decodeImageFromList returns the first frame. [web:92]
-    final ui.Image image = await painting.decodeImageFromList(bytes); // [web:92]
+    // For animated images, decodeImageFromList returns the first frame.
+    final ui.Image image = await painting.decodeImageFromList(bytes); //
     state = state.copyWith(background: image);
   }
 
@@ -205,7 +205,7 @@ FutureProvider.family<void, (Uint8List, ImageMetadata)>((ref, args) async {
     metadata: metadata,
   );
 
-  // Refresh list after upload (refresh = invalidate + immediate read). [web:108]
+  // Refresh list after upload (refresh = invalidate + immediate read).
   ref.refresh(fetchImagesProvider);
 });
 
@@ -218,6 +218,6 @@ FutureProvider.family<void, String>((ref, imageId) async {
       .watch(storageServiceProvider)
       .deleteImage(userId: userId, imageId: imageId);
 
-  // Refresh list after delete. [web:108]
+  // Refresh list after delete.
   ref.refresh(fetchImagesProvider);
 });

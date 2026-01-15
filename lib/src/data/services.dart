@@ -84,7 +84,7 @@ class StorageService {
     required Uint8List pngBytes,
     required ImageMetadata metadata,
   }) async {
-    // Firestore document max size is 1 MiB; storing raw image bytes here requires aggressive compression. [web:123]
+    // Firestore document max size is 1 MiB; storing raw image bytes here requires aggressive compression.
     if (pngBytes.length > 950 * 1024) {
       throw 'Слишком большой файл для Firestore. Сильнее сожми/уменьши.';
     }
@@ -94,7 +94,7 @@ class StorageService {
       'title': metadata.title,
       'createdAt': Timestamp.fromDate(metadata.createdAt),
       'authorId': metadata.authorId,
-      'png': Blob(pngBytes), // Firestore supports Blob bytes from Uint8List. [web:137]
+      'png': Blob(pngBytes), // Firestore supports Blob bytes from Uint8List.
     });
   }
 
@@ -127,7 +127,7 @@ class StorageService {
 
 class DrawingService {
   /// Input is expected to be PNG bytes (from RepaintBoundary).
-  /// Output is a PNG optimized to fit Firestore size constraints. [web:123]
+  /// Output is a PNG optimized to fit Firestore size constraints.
   Uint8List compressPng(Uint8List pngBytes, {int targetWidth = 1080}) {
     final decoded = img.decodeImage(pngBytes);
     if (decoded == null) return pngBytes;

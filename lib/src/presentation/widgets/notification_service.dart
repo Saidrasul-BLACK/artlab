@@ -19,10 +19,10 @@ class NotificationService {
       requestAlertPermission: true,
       requestBadgePermission: true,
       requestSoundPermission: true,
-    ); // iOS permissions можно запросить при init [web:139]
+    ); // iOS permissions можно запросить при init
 
     const settings = InitializationSettings(android: android, iOS: darwin);
-    await _plugin.initialize(settings); // общий init [web:135]
+    await _plugin.initialize(settings); // общий init
 
     // Android 13+ permission (если нужно)
     if (Platform.isAndroid) {
@@ -45,7 +45,7 @@ class NotificationService {
       importance: Importance.max,
       priority: Priority.high,
       ticker: 'ticker',
-    ); // настройки канала/приоритета [web:139]
+    ); // настройки канала/приоритета
 
     const details = NotificationDetails(
       android: androidDetails,
@@ -58,6 +58,6 @@ class NotificationService {
       body,
       details,
       payload: payload,
-    ); // показать уведомление [web:139]
+    ); // показать уведомление
   }
 }

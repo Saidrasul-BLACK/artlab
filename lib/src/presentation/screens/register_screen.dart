@@ -19,7 +19,7 @@ class RegisterScreen extends ConsumerStatefulWidget {
 
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   // Controllers are owned by the State and must be disposed with the widget lifecycle.
-  // This avoids memory leaks and "used after disposed" errors when navigating away. [web:36]
+  // This avoids memory leaks and "used after disposed" errors when navigating away.
   late TextEditingController _emailController;
   late TextEditingController _passwordController;
   late TextEditingController _confirmPasswordController;
@@ -42,7 +42,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   @override
   void dispose() {
-    // Always dispose controllers to release listeners/resources. [web:36]
+    // Always dispose controllers to release listeners/resources.
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
@@ -82,7 +82,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       // Service is injected via Riverpod; screen stays UI-focused.
       final authService = ref.read(authServiceProvider);
 
-      // After this await, UI calls must be guarded by mounted/context.mounted. [web:50]
+      // After this await, UI calls must be guarded by mounted/context.mounted.
       await authService.register(email, password);
 
       if (!mounted) return;
@@ -98,7 +98,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       if (!mounted) return;
       showError(context, e.toString());
     } finally {
-      // Guard setState in case widget was disposed during the async operation. [web:50]
+      // Guard setState in case widget was disposed during the async operation.
       if (mounted) setState(() => _isLoading = false);
     }
   }
