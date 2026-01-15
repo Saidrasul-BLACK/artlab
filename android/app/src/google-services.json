@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1053558504481",
+    "project_id": "device-streaming-68bb32cb",
+    "storage_bucket": "device-streaming-68bb32cb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1053558504481:android:6ebf226b7be6295cf17760",
+        "android_client_info": {
+          "package_name": "com.example.artlab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASStYB3J9DlGbAE2tgIHLgVsgS75F6rAk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
