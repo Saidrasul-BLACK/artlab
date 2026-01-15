@@ -48,10 +48,35 @@ class GalleryScreen extends ConsumerWidget {
 
               leading: IconButton(
                 tooltip: 'Выйти',
-                // Sign out is an imperative side-effect; service is injected via provider.
-                onPressed: () => ref.read(authServiceProvider).signOut(),
                 icon: const Icon(Icons.logout, color: Color(0xFFFF5A5F)),
+                onPressed: () async {
+                  final ok = await showDialog<bool>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: const Text('Выйти из аккаунта?'),
+                      content: const Text('Вы точно хотите выйти?'),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx, false),
+                          child: const Text('Отмена'),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx, true),
+                          child: const Text(
+                            'Выйти',
+                            style: TextStyle(color: Color(0xFFFF5A5F)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+
+                  if (ok == true) {
+                    await ref.read(authServiceProvider).signOut();
+                  }
+                },
               ),
+
 
               actions: [
                 IconButton(
