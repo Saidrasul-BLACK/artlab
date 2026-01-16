@@ -69,24 +69,32 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   }
 
   /// Captures the canvas widget subtree into PNG bytes.
-  ///
-  /// Note:
+
   /// - The output resolution scales with [pixelRatio]. Higher = sharper but more memory/time.
   /// - This captures exactly what's inside [RepaintBoundary] (background + strokes + any overlays inside it).
+
   Future<Uint8List?> _capturePng({double pixelRatio = 3.0}) async {
+    await WidgetsBinding.instance.endOfFrame;
+
     final ctx = _repaintKey.currentContext;
     if (ctx == null) return null;
 
     final boundary = ctx.findRenderObject() as RenderRepaintBoundary?;
     if (boundary == null) return null;
 
-    // pixelRatio scales the output image size (higher = sharper, more memory).
-    final ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
+    int tries = 0;
+    while (boundary.debugNeedsPaint && tries < 3) {
+      tries++;
+      await Future.delayed(const Duration(milliseconds: 16));
+    }
+
+    final ui.Image image = await boundary.toImage(pixelRatio: pixelRatio); //
     final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     if (byteData == null) return null;
 
     return byteData.buffer.asUint8List();
   }
+
 
   /// Saves the current canvas:
   /// 1) Validates user session.

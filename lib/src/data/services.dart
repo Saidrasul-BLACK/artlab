@@ -99,20 +99,31 @@ class StorageService {
   }
 
   Future<List<ImageMetadata>> fetchUserImages(String userId) async {
-    final snap = await _imagesCol(userId).orderBy('createdAt', descending: true).get();
+    final snap = await _imagesCol(userId)
+        .orderBy('createdAt', descending: true)
+        .get();
 
     return snap.docs.map((d) {
       final data = d.data();
+
       final png = data['png'];
-      final bytes = png is Blob ? png.bytes : null;
+
+      Uint8List? bytes;
+      if (png is Blob) {
+        bytes = png.bytes;
+      } else if (png is List && png.isNotEmpty && png.first is int) {
+        bytes = Uint8List.fromList(png.cast<int>());
+      } else if (png is Uint8List) {
+        bytes = png;
+      }
 
       return ImageMetadata(
-        id: data['id'] as String,
+        id: (data['id'] as String?) ?? d.id,
         title: (data['title'] as String?) ?? '',
         createdAt: (data['createdAt'] as Timestamp).toDate(),
         authorId: (data['authorId'] as String?) ?? userId,
         imageUrl: '',
-        pngBytes: bytes, // Used directly by Image.memory in the gallery.
+        pngBytes: bytes,
       );
     }).toList();
   }

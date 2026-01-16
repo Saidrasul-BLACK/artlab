@@ -180,6 +180,7 @@ class GalleryScreen extends ConsumerWidget {
                       ),
                       itemBuilder: (context, i) {
                         final item = list[i];
+                        debugPrint('item=${item.id} bytes=${item.pngBytes?.length}');
 
                         // Gesture policy:
                         // - tap => open editor in edit mode
@@ -249,12 +250,14 @@ class GalleryScreen extends ConsumerWidget {
                   ),
                 ),
                 // Keep error UI minimal; details can be logged elsewhere (Crashlytics/Sentry).
-                error: (err, stack) => Center(
+                error: (err, stack) => SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
                   child: Text(
-                    'Ошибка: $err',
+                    'Ошибка: $err\n\n$stack',
                     style: TextStyle(color: AppColors.textSecondary),
                   ),
                 ),
+
               );
             },
             loading: () => Center(
